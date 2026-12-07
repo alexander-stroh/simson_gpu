@@ -5,6 +5,17 @@ OpenACC and cuFFT) of the numerical method of the SIMSON solver `blaq` (Yang's v
 `../blaq`), restricted to temporal plane channel flow (`fltype = 1`). It runs on one
 NVIDIA GPU.
 
+## Origin
+
+This code is based on [SIMSON](https://github.com/KTH-Nek5000/SIMSON), the pseudo-spectral solver for
+incompressible boundary-layer and channel flows developed at KTH Mechanics, Stockholm
+(M. Chevalier, P. Schlatter, A. Lundbladh, D. S. Henningson, *SIMSON — A pseudo-spectral solver for
+incompressible boundary layer flows*, Tech. Rep. TRITA-MEK 2007:07, KTH Mechanics, 2007). It follows the
+numerical method, the file formats and the scaling of SIMSON's solver `bla`, in the version `blaq` named
+above, and was verified against that code. Please acknowledge SIMSON by citing the report above when
+publishing results obtained with `chan_gpu`. SIMSON's terms of use are in its
+[COPYRIGHT](https://github.com/KTH-Nek5000/SIMSON/blob/master/COPYRIGHT) file.
+
 Paths in this file that start with `../` (`../blaq`, `../cpu_ref`, `../runs/...`) point to the
 development tree (original solver, CPU reference runs, run directories). They are not part of this
 repository; `examples/` holds the set-up and evaluation scripts of the roughness-model cases.
