@@ -1,0 +1,15 @@
+! turbulent channel Re_tau = 182.088, box 12.5664 x 2 x 6.2832, 192 x 129 x 192
+! velocity unit u_tau, time unit delta/u_tau; statistics from t = 30
+&run
+  init_file = 'init.u', end_file = 'end.u'
+  tmax = 60.0000, dt = 0.0, nst = 4, cflmaxin = 0.8, ilog = 1000, gpu_id = 0
+/
+&flow
+  cflux = .false., retau = 182.088000
+/
+&scalar
+  nsc = 0
+/
+&stats
+  ixys = 10, txys = 30.0000
+/
