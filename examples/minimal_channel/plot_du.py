@@ -31,5 +31,5 @@ for r, m in res:
 b.plot(ksd*180, 3.99, 'x', ms=9, mew=2, color=INK, zorder=4, label='IBM (CaNS fine), Re$_\\tau$ = 180')
 b.set_xlim(3, 400); b.set_ylim(0, 11); b.set_xlabel(f'$k_s^+$   with $k_s$ = {ksd:.3f} $\\delta$ = {ksd/ka:.2f} $k_{{avg}}$ = {ksd/km:.2f} $k_{{max}}$'); b.set_ylabel('$\\Delta U^+$')
 b.legend(frameon=False, loc='upper left', fontsize=9); b.set_title(f'Roughness function ($k_s$ fixed by the Re$_\\tau$ = {rmax} point)', loc='left', fontsize=11)
-fig.suptitle('Jelly & Busse roughness as calibrated PFA (chan_gpu): $k/\\delta$ fixed, $k_{avg}^+$ = ' + ', '.join(f'{ka*r:.0f}' for r, _ in res), fontsize=11)
+fig.suptitle('Jelly & Busse roughness as calibrated PFA (simson_gpu): $k/\\delta$ fixed, $k_{avg}^+$ = ' + ', '.join(f'{ka*r:.0f}' for r, _ in res), fontsize=11)
 fig.savefig('roughness_function.png', dpi=120); print(f'k_s/delta = {ksd:.4f}; roughness_function.png')

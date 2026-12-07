@@ -1,17 +1,17 @@
-# chan_gpu - GPU port of SIMSON/blaq (channel flow)
+# simson_gpu - GPU port of SIMSON/blaq (channel flow)
 # Needs the NVIDIA HPC SDK:  source env.sh ; make
 FC      = nvfortran
 FFLAGS  = -O2 -cpp -acc=gpu -gpu=cc86 -cudalib=cufft
 SRC     = src/mod_par.f90 src/mod_cheb.f90 src/mod_fft.f90 src/mod_solver.f90 src/mod_io.f90 src/main.f90
-# make PREC=sp : nonlinear term in single precision (chan_gpu_sp), see README
+# make PREC=sp : nonlinear term in single precision (simson_gpu_sp), see README
 PREC    = dp
 ifeq ($(PREC),sp)
 B       = build_sp
-EXE     = chan_gpu_sp
+EXE     = simson_gpu_sp
 FFLAGS += -DSPNL
 else
 B       = build
-EXE     = chan_gpu
+EXE     = simson_gpu
 endif
 OBJ     = $(SRC:src/%.f90=$(B)/%.o)
 

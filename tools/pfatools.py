@@ -1,4 +1,4 @@
-"""Parametric forcing approach (PFA) for modelled roughness in chan_gpu (namelist &pfa_nml, file pfa.bin):
+"""Parametric forcing approach (PFA) for modelled roughness in simson_gpu (namelist &pfa_nml, file pfa.bin):
    F_x = -(A + B|u|) u, F_z = -(A + B|w|) w with A(d), B(d), d = height above the reference level y0(x,z).
 write_pfa        writes the file
 geometry         porosity eps(y), wetted area per volume s(y) and frontal area per volume s_f(y) of a height map

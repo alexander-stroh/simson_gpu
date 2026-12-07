@@ -1,6 +1,6 @@
-# chan_gpu — GPU port of SIMSON/blaq for turbulent channel flow
+# simson_gpu — GPU port of SIMSON/blaq for turbulent channel flow
 
-`chan_gpu` is a new, compact implementation (about 4300 lines of Fortran 2008 with
+`simson_gpu` is a new, compact implementation (about 4300 lines of Fortran 2008 with
 OpenACC and cuFFT) of the numerical method of the SIMSON solver `blaq` (Yang's version,
 `../blaq`), restricted to temporal plane channel flow (`fltype = 1`). It runs on one
 NVIDIA GPU.
@@ -13,7 +13,7 @@ incompressible boundary-layer and channel flows developed at KTH Mechanics, Stoc
 incompressible boundary layer flows*, Tech. Rep. TRITA-MEK 2007:07, KTH Mechanics, 2007). It follows the
 numerical method, the file formats and the scaling of SIMSON's solver `bla`, in the version `blaq` named
 above, and was verified against that code. Please acknowledge SIMSON by citing the report above when
-publishing results obtained with `chan_gpu`. SIMSON's terms of use are in its
+publishing results obtained with `simson_gpu`. SIMSON's terms of use are in its
 [COPYRIGHT](https://github.com/KTH-Nek5000/SIMSON/blob/master/COPYRIGHT) file.
 
 Paths in this file that start with `../` (`../blaq`, `../cpu_ref`, `../runs/...`) point to the
@@ -57,19 +57,19 @@ Differences to blaq that are deliberate:
 ## Build
 
     source env.sh        # NVIDIA HPC SDK 25.9 (nvfortran, OpenACC, cuFFT)
-    make                 # -> ./chan_gpu      everything in double precision
-    make PREC=sp         # -> ./chan_gpu_sp   nonlinear term in single precision: 3 to 4 times
+    make                 # -> ./simson_gpu      everything in double precision
+    make PREC=sp         # -> ./simson_gpu_sp   nonlinear term in single precision: 3 to 4 times
                          #                    faster on RTX-class GPUs, see "Performance"
-    make EXE=chan_gpu_test   # any other name for a test build (do not overwrite a binary in use)
+    make EXE=simson_gpu_test   # any other name for a test build (do not overwrite a binary in use)
 
 ## Run
 
-    chan_gpu chan.nml
+    simson_gpu chan.nml
 
 Example input (all entries are optional except the initial field):
 
     &run
-      init_file = 'init.u'      ! SIMSON .u file (from bls, blaq, or chan_gpu)
+      init_file = 'init.u'      ! SIMSON .u file (from bls, blaq, or simson_gpu)
       end_file  = 'end.u'
       nx = 0, ny = 0, nz = 0    ! 0: resolution of init_file; otherwise resample
       tmax = 1000.0             ! final time
@@ -423,7 +423,7 @@ give the fluctuations about the plane mean, i.e. turbulent plus dispersive stres
 of the reference profile are the turbulent part only (fluctuations about the local time mean); its
 dispersive part was computed from the time-averaged Nek5000 field of the same case
 (`nek_dispersive.npz`, available above y+ = -1.8), and `compare.py` compares totals with totals.
-The dispersive part of a chan_gpu run can be estimated from saved fields (`disp.py`).
+The dispersive part of a simson_gpu run can be estimated from saved fields (`disp.py`).
 
 Not needed once the integral term is off (no measurable difference in the velocity at the
 surface or in the time step): `rgh_adv = .false.` (no nonlinear term inside the solid) and
@@ -634,7 +634,7 @@ behind the surface (full gain up to half the thickness, fading to zero at the ed
   takes the heat flux (K >= 1) and the wall lies in the fluid: its wall gradient is 1/K times that
   of the fluid field.
 * **Truncated solid** (`tbc = 4` for the solid field, `slab_l`, `slab_t`; source of 3 December 2026,
-  binaries `chan_gpu_slab`, `chan_gpu_slab_sp`). A thick solid need not be inside the box: it is
+  binaries `simson_gpu_slab`, `simson_gpu_slab_sp`). A thick solid need not be inside the box: it is
   simulated up to the walls y = 0, 2 and continues behind them as a slab of thickness `slab_l` with
   the temperature `slab_t` at its outer surface. The slab is represented by its steady conduction
   solution for every Fourier mode: at the wall dT/dn = c (T - T_outer) with c = k coth(k `slab_l`) for
@@ -647,7 +647,7 @@ behind the surface (full gain up to half the thickness, fading to zero at the ed
   source parabolic) profile. Without the heat capacity of the deep solid the thermal transient is
   short, which is the point for precursor runs. Status: the algebra agrees with a
   conduction solve on the full domain to 1e-9 (`../runs/sdf_tests/slab_bc_check.py`). Flat slab
-  with exact solution, mean mode only (`flat_cht2.py 0 slab hw=0.1 slab=0.4 exe=chan_gpu_slab`,
+  with exact solution, mean mode only (`flat_cht2.py 0 slab hw=0.1 slab=0.4 exe=simson_gpu_slab`,
   4 December 2026): wall temperature K = 1: -0.74 % with 65, -0.23 % with 129 points (`tfac=3`; the
   default run length leaves 1 % of transient in this wide gap), K = 10: -0.8, -0.3 %, K = 100:
   -0.7, -0.5 %, the same level as with the whole solid inside the box. Wavy wall with the solid cut at y = 0.15 (troughs at 0.25; `wavy_slab.py 0 a 64 97`, steady,

@@ -4,9 +4,9 @@ The classical smooth-wall case (Kim, Moin & Moser 1987), set up to match case "0
 Re_tau = 182.088, box 4 pi x 2 x 2 pi, 192 x 129 x 192 points (dx+ = 11.9, dz+ = 6.0), constant pressure
 gradient. The example needs nothing but the code: `setup.py` writes the start field itself.
 
-    source ../../env.sh && make -C ../.. PREC=sp       # build ../../chan_gpu_sp
+    source ../../env.sh && make -C ../.. PREC=sp       # build ../../simson_gpu_sp
     python3 setup.py                                   # writes init.u and chan.nml (numpy needed)
-    ../../chan_gpu_sp chan.nml > log.txt
+    ../../simson_gpu_sp chan.nml > log.txt
 
 Units are the channel half-height and the friction velocity (pressure gradient -1, Reynolds number in the
 file header = Re_tau), so `stat.dat` and `history.dat` are in u_tau and delta/u_tau directly. `chan.nml` in
@@ -29,7 +29,7 @@ of this repository; they are available at https://turbulence.oden.utexas.edu/cha
 
 Result of this set-up (30 delta/u_tau of averaging, `PREC=sp` build):
 
-| | chan_gpu | Lee & Moser | difference |
+| | simson_gpu | Lee & Moser | difference |
 |---|---|---|---|
 | U_b+ | 15.735 | | |
 | U_c+ | 18.316 | 18.268 | +0.3 % |

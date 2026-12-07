@@ -1,13 +1,13 @@
 !***********************************************************************
-! chan_gpu : GPU port of SIMSON/blaq for temporal plane channel flow.
+! simson_gpu : GPU port of SIMSON/blaq for temporal plane channel flow.
 !
 ! Time integration exactly as blaq's bla.f: 3- or 4-stage low-storage
 ! Runge-Kutta for the nonlinear term, Crank-Nicolson for the viscous
 ! term, variable time step controlled by the CFL number.
 !
-! Usage:  chan_gpu [input.nml]      (default: chan.nml)
+! Usage:  simson_gpu [input.nml]      (default: chan.nml)
 !***********************************************************************
-program chan_gpu
+program simson_gpu
   use mod_par
   use mod_fft
   use mod_solver
@@ -29,7 +29,7 @@ program chan_gpu
   if (len_trim(inpfile) == 0) inpfile = 'chan.nml'
 
   write(*,'(a)') ' *******************************************************'
-  write(*,'(a)') ' *  chan_gpu - SIMSON/blaq channel flow on GPU         *'
+  write(*,'(a)') ' *  simson_gpu - SIMSON/blaq channel flow on GPU       *'
   write(*,'(a)') ' *******************************************************'
   call read_input(inpfile)
   call acc_set_device_num(gpu_id, acc_device_nvidia)
@@ -264,4 +264,4 @@ program chan_gpu
   write(*,'(a,f12.3,a,f10.5,a)') ' Total wall time ', wt1, ' s   (', (wt1-wt0)/max(nfull,1), ' s per time step)'
   write(*,'(a,f10.5,a,f10.5,a)') ' Per time step: nonlinear ', wt_nl/max(nfull,1), ' s, linear ', wt_lin/max(nfull,1), ' s'
   call prof_report(nfull)
-end program chan_gpu
+end program simson_gpu

@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Validation figure: chan_gpu statistics (stat.dat) against Lee & Moser (2015), Re_tau = 180.
+"""Validation figure: simson_gpu statistics (stat.dat) against Lee & Moser (2015), Re_tau = 180.
 
 usage: plot_lm.py stat.dat LM_mean_prof.dat LM_vel_fluc_prof.dat out.png "grid label"
 """
@@ -46,7 +46,7 @@ def main():
     # (a) mean velocity
     a = ax[0, 0]
     a.semilogx(m[1:, 1], m[1:, 2], **ref_kw, label='Lee & Moser (2015)')
-    a.semilogx(yp[1:], Up[1:], mec=C['uu'], **mk, label=f'chan_gpu {grid}')
+    a.semilogx(yp[1:], Up[1:], mec=C['uu'], **mk, label=f'simson_gpu {grid}')
     a.set_xlabel('$y^+$'); a.set_ylabel('$U^+$'); a.set_xlim(0.04, 220)
     a.set_title('Mean velocity', loc='left', fontweight='bold')
     a.legend(frameon=False, loc='upper left')
@@ -59,7 +59,7 @@ def main():
     a.plot([], [], **ref_kw, label='Lee & Moser (2015)')
     for k in ('uu', 'ww', 'vv'):
         a.plot(f[:, 1], ref[k], **ref_kw)
-        a.plot(yp, q[k], mec=C[k], **mk, label=f'{NAME[k]}  chan_gpu')
+        a.plot(yp, q[k], mec=C[k], **mk, label=f'{NAME[k]}  simson_gpu')
     a.set_xlabel('$y^+$'); a.set_xlim(0, 185); a.set_ylim(0, 7.6)
     a.set_title('Normal stresses', loc='left', fontweight='bold')
     a.legend(frameon=False, loc='upper right')
@@ -67,7 +67,7 @@ def main():
     # (c) Reynolds shear stress
     a = ax[1, 0]
     a.plot(f[:, 1], ref['uv'], **ref_kw, label='Lee & Moser (2015)')
-    a.plot(yp, q['uv'], mec=C['uv'], **mk, label=f'chan_gpu {grid}')
+    a.plot(yp, q['uv'], mec=C['uv'], **mk, label=f'simson_gpu {grid}')
     a.set_xlabel('$y^+$'); a.set_ylabel(NAME['uv']); a.set_xlim(0, 185); a.set_ylim(0, 0.8)
     a.set_title('Reynolds shear stress', loc='left', fontweight='bold')
     a.legend(frameon=False, loc='upper right')
@@ -82,10 +82,10 @@ def main():
         pk = ref[k].max()
         print(f'{k}: peak {q[k].max():.4f} (LM {pk:.4f}, {100*(q[k].max()/pk - 1):+.1f}%), max |diff| {np.abs(dq).max():.4f}')
     a.legend(frameon=False, loc='lower right', ncol=2)
-    a.set_xlabel('$y^+$'); a.set_ylabel('chan_gpu $-$ Lee & Moser  (units of $u_\\tau^2$)'); a.set_xlim(0, 185)
+    a.set_xlabel('$y^+$'); a.set_ylabel('simson_gpu $-$ Lee & Moser  (units of $u_\\tau^2$)'); a.set_xlim(0, 185)
     a.set_title('Deviation of the stresses from the reference', loc='left', fontweight='bold')
 
-    fig.suptitle(f'Turbulent channel flow, $Re_\\tau$ = {retau:.1f}:  chan_gpu {grid}  vs  Lee & Moser (2015)\n'
+    fig.suptitle(f'Turbulent channel flow, $Re_\\tau$ = {retau:.1f}:  simson_gpu {grid}  vs  Lee & Moser (2015)\n'
                  f'box {15:g} $\\times$ 2 $\\times$ {8:g},  averaged over {hdr["t1"] - hdr["t0"]:.0f} time units '
                  f'= {T:.0f} $h/u_\\tau$,  both channel halves', fontsize=11.5, x=0.02, y=0.985, ha='left')
     fig.tight_layout(rect=(0, 0, 1, 0.985))

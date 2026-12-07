@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Helpers for chan_gpu immersed-boundary tests: signed distance files,
+"""Helpers for simson_gpu immersed-boundary tests: signed distance files,
 SIMSON .u files (write a laminar start field, read and evaluate a field)."""
 import struct
 import numpy as np

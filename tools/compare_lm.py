@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Compare chan_gpu statistics (stat.dat) with the Lee & Moser (2015)
+"""Compare simson_gpu statistics (stat.dat) with the Lee & Moser (2015)
 channel database (https://turbulence.oden.utexas.edu/channel2015/).
 
 usage: compare_lm.py stat.dat LM_mean_prof.dat LM_vel_fluc_prof.dat [out.png] [label]
@@ -24,7 +24,7 @@ def load_stat(fn):
 def main():
     stat, lm_mean, lm_fluc = sys.argv[1:4]
     out = sys.argv[4] if len(sys.argv) > 4 else 'compare_lm.png'
-    label = sys.argv[5] if len(sys.argv) > 5 else 'chan_gpu'
+    label = sys.argv[5] if len(sys.argv) > 5 else 'simson_gpu'
     hdr, d = load_stat(stat)
     re = hdr['re']; utau = np.sqrt(-hdr['px']); retau = re * utau
     y = d[:, 0]; n = len(y); h = n // 2 + 1

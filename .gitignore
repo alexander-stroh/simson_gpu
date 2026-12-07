@@ -1,7 +1,7 @@
 build/
 build_sp/
-chan_gpu
-chan_gpu_*
+simson_gpu
+simson_gpu_*
 *.o
 *.mod
 __pycache__/

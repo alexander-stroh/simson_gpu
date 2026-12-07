@@ -1,5 +1,5 @@
 !***********************************************************************
-! chan_gpu : GPU port (OpenACC + cuFFT) of the SIMSON "blaq" solver,
+! simson_gpu : GPU port (OpenACC + cuFFT) of the SIMSON "blaq" solver,
 !            restricted to temporal plane channel flow (fltype 1).
 !
 ! mod_par : global parameters, sizes, grid and wavenumbers

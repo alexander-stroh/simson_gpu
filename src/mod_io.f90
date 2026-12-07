@@ -282,7 +282,7 @@ contains
     if (stat_n <= 0d0) return
     !$acc update host(stat)
     open(newunit=iu12, file=fname, status='replace')
-    write(iu12,'(a)') '# chan_gpu statistics: averages over x, z and time'
+    write(iu12,'(a)') '# simson_gpu statistics: averages over x, z and time'
     write(iu12,'(a,f14.6,a,f14.6,a,i10)') '# t = ', stat_t0, ' ... ', stat_t1, '   samples: ', int(stat_n)
     write(iu12,'(a,es16.8,a,es18.10,a,f10.5,a,f10.5)') '# Re = ', re, '  px = ', px, '  xl = ', xl, '  zl = ', zl
     write(iu12,'(a)') '# uu, vv, ... are second moments <u u>, NOT fluctuations; y = 1+eta (0: lower wall, 2: upper wall)'
