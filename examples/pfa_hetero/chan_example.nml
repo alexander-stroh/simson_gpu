@@ -1,0 +1,18 @@
+! ./stream: PFA roughness (Jelly & Busse, calibrated, wall 0.0107 delta below the melt-down plane) / smooth wall at the melt-down plane (penalised block), patches of 4.0 delta, Re_tau = 180; box 8.0 x 2 x 8.0 delta
+! code units: length H = 1.010731 delta, velocity u_tau, time H/u_tau
+&run
+  init_file = 'init.u', end_file = 'end.u'
+  tmax = 79.1507, dt = 0.0, nst = 4, cflmaxin = 0.8, ilog = 1000, tsave_int = 9.8938, gpu_id = 1
+/
+&flow
+  cflux = .false., retau = 182.905075
+/
+&scalar
+  nsc = 0
+/
+&stats
+  ixys = 10, txys = 19.7877, mean3d = .true.
+/
+&pfa_nml
+  pfa = .true., pfa_file = 'pfa.bin', pfa_upper = .true., pfa_v = .true., pfa_vmag = .true., pfa_fv = 2.0, pfa_hs = 0.010617, pfa_as = 3969.10
+/

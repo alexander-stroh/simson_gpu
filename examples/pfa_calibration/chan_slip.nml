@@ -1,0 +1,18 @@
+! PFA truncated at the melt-down plane, wall there with slip length 0.0070 delta (1.26 wall units, from the calibrated PFA run)
+! (fit0, v damping factor 2); box 6 x 2 x 3 delta, Re_tau = 180, units delta, u_tau.  Test for heterogeneous cases without IBM.
+&run
+  init_file = 'init.u', end_file = 'end.u'
+  tmax = 45.0, dt = 0.0, nst = 4, cflmaxin = 0.8, ilog = 1000, gpu_id = 1
+/
+&flow
+  cflux = .false., retau = 180.0, slip_len = 0.0070
+/
+&scalar
+  nsc = 0
+/
+&stats
+  ixys = 10, txys = 15.0
+/
+&pfa_nml
+  pfa = .true., pfa_file = 'pfa.bin', pfa_upper = .true., pfa_v = .true., pfa_vmag = .true., pfa_fv = 2.0
+/

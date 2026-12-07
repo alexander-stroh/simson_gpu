@@ -1,0 +1,13 @@
+build/
+build_sp/
+chan_gpu
+chan_gpu_*
+*.o
+*.mod
+__pycache__/
+*.pyc
+*.u
+*.bin
+stat.dat
+history.dat
+log*.txt

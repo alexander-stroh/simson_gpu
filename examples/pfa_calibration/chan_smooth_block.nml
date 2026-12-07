@@ -1,0 +1,18 @@
+! smooth wall as a penalised block: no-slip wall 0.0107 delta below the melt-down plane, linear damping pfa_as up to the plane (pfa_hs)
+! Re_tau = 180 on delta = melt-down plane ... centre; code length H = 1.01073 delta, velocity u_tau; compare with ../smooth
+&run
+  init_file = 'init.u', end_file = 'end.u'
+  tmax = 100.0, dt = 0.0, nst = 4, cflmaxin = 0.8, ilog = 1000, gpu_id = 1
+/
+&flow
+  cflux = .false., re_in = 181.93154, retau = 182.90507
+/
+&scalar
+  nsc = 0
+/
+&stats
+  ixys = 10, txys = 65.0
+/
+&pfa_nml
+  pfa = .true., pfa_file = 'pfa.bin', pfa_upper = .true., pfa_v = .true., pfa_vmag = .true., pfa_fv = 2.0, pfa_hs = 0.010617, pfa_as = 3969.10
+/
