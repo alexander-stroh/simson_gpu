@@ -26,6 +26,7 @@ module mod_solver
   complex(dp), allocatable :: u(:,:,:,:), omx(:,:,:), omz(:,:,:)
   complex(dp), allocatable :: umean(:,:,:,:)   ! mean3d: sum of the Chebyshev coefficients of u, v, w over the samples (4: work)
   real(dp) :: mean_n = 0d0
+  logical :: mean_slab = .false.              ! mean3d with z-slabs: add the field of this linear step to the sum
   complex(dp), allocatable :: pv(:,:,:), pomy(:,:,:)
   complex(dp), allocatable :: th(:,:,:,:), dth(:,:,:,:), pth(:,:,:,:)
   ! conjugate heat transfer: Laplacian of the temperature-side field of each pair (scalar lsrc), and
@@ -210,7 +211,6 @@ contains
     !$acc enter data create(h1, h2, h3, hv, homy, w1, w2, ph, phh, omy, domy, domyh)
     !$acc enter data create(v, vh, vh2, dv, ox, oz, hth, thc, dthc, lthc, cm, di, dr)
     if (mean3d) then
-       if (nzb /= nz) stop 'mean3d needs nzb = nz'
        allocate(umean(nkx,nz,ny,4)); umean = 0
        !$acc enter data copyin(umean)
     end if
@@ -222,7 +222,8 @@ contains
   subroutine mean_accum()
     ! Chebyshev coefficients of u, v, w of the last linear step (double precision in every build)
     integer :: j, z, x
-    if (.not. lin_done) return
+    ! with z-slabs (nzb < nz) the sum is taken inside linear_step instead (mean_slab)
+    if (.not. lin_done .or. nzb /= nz) return
     !$acc parallel loop collapse(3) present(h1, v, h3, umean)
     do j = 1, ny
        do z = 1, nz
@@ -239,7 +240,19 @@ contains
   ! component i of the mean on the collocation points -> umean(:,:,:,4) on the host
   subroutine mean_phys(i)
     integer, intent(in) :: i
-    call dct_bwd(nz, 0, umean(1,1,1,i), umean(1,1,1,4), .false.)
+    integer :: z0, nzl, x, z, j
+    do z0 = 0, nz-1, nzb
+       nzl = min(nzb, nz-z0)
+       !$acc parallel loop collapse(3) present(w1, umean)
+       do j = 1, ny
+          do z = 1, nzl
+             do x = 1, nkx
+                w1(x,z,j) = umean(x,z0+z,j,i)
+             end do
+          end do
+       end do
+       call dct_bwd(nzl, z0, w1, umean(1,1,1,4), .false.)
+    end do
     !$acc update host(umean(:,:,:,4))
   end subroutine mean_phys
 
@@ -2320,6 +2333,18 @@ contains
        end if
 
        call ptoc(11)
+       if (mean_slab) then
+          !$acc parallel loop collapse(3) present(h1, v, h3, umean)
+          do j = 1, ny
+             do z = 1, nzl
+                do x = 1, nkx
+                   umean(x,z0+z,j,1) = umean(x,z0+z,j,1) + h1(x,z,j)
+                   umean(x,z0+z,j,2) = umean(x,z0+z,j,2) + v(x,z,j)
+                   umean(x,z0+z,j,3) = umean(x,z0+z,j,3) + h3(x,z,j)
+                end do
+             end do
+          end do
+       end if
        ! back to the collocation points in y, store
        call dct_bwd(nzl, z0, h1, u(1,1,1,1), lsps)
        call dct_bwd(nzl, z0, v, u(1,1,1,2), lsps)
@@ -2334,6 +2359,7 @@ contains
           call dct_bwd(nzl, z0, lthc(1,1,1,ip), lth(1,1,1,ip), spnl)
        end do
     end do
+    if (mean_slab) mean_n = mean_n + 1d0
     lin_done = .true.
   end subroutine linear_step
 

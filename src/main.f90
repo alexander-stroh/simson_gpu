@@ -29,7 +29,7 @@ program simson_gpu
   if (len_trim(inpfile) == 0) inpfile = 'chan.nml'
 
   write(*,'(a)') ' *******************************************************'
-  write(*,'(a)') ' *  simson_gpu - SIMSON/blaq channel flow on GPU       *'
+  write(*,'(a)') ' *  simson_gpu - SIMSON/blaq channel flow on GPU         *'
   write(*,'(a)') ' *******************************************************'
   call read_input(inpfile)
   call acc_set_device_num(gpu_id, acc_device_nvidia)
@@ -186,6 +186,9 @@ program simson_gpu
      cnp1 = dtnp1*cnrk(mod(it,nst)+1,nst-2)
 
      ! linear part (implicit)
+     ! mean3d with z-slabs: the field after the last substep is the one the next full step samples
+     mean_slab = (mean3d .and. nzb /= nz .and. ixys > 0 .and. mod(it,nst) == 0 .and. &
+                  mod(nfull+1,max(ixys,1)) == 0 .and. t + dtn >= txys)
      call linear_step(an, bn, anp1, bnp1)
      if (debug_level > 0) then
         !$acc update host(u, omx, omz, pv, pomy)
